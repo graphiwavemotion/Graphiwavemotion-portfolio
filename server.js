@@ -82,7 +82,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 /* ── 9. API ROUTES ──
    All contact-form endpoints live under /
    (the router itself defines POST /send) */
-app.use('/', contactRouter);
+app.use(contactRouter);
 
 /* ── 10. HEALTH CHECK ENDPOINT ──
    Useful for deployment platforms (Render, Railway)
@@ -97,7 +97,7 @@ app.get('/health', (_req, res) => {
 
 /* ── 11. 404 HANDLER ──
    Any unknown API route returns a JSON 404. */
-app.use('/api/*', (_req, res) => {
+app.use('/api', (_req, res) => {
   res.status(404).json({ success: false, message: 'Route not found.' });
 });
 
