@@ -31,16 +31,15 @@ const createTransporter = () => {
 
   return nodemailer.createTransport({
     service: 'gmail',          // Gmail SMTP shorthand (host: smtp.gmail.com)
-    port:    587,              // TLS port — use 465 for SSL
-    secure:  false,            // false = STARTTLS (recommended for port 587)
+    port:    465,              // TLS port — use 465 for SSL
+    secure:  true,            // false = STARTTLS (recommended for port 587)
     auth: {
       user: process.env.EMAIL_USER,   // Gmail address from .env
       pass: process.env.EMAIL_PASS,   // App Password from .env
     },
-    tls: {
-      // Allow self-signed certs in development; remove in strict production
-      rejectUnauthorized: process.env.NODE_ENV === 'production',
-    },
+  tls: {
+  rejectUnauthorized: false,
+},
   });
 };
 
